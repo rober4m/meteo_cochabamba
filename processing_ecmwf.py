@@ -195,7 +195,7 @@ def process(cfg):
     hourly.to_csv(hourly_file, index=False, date_format="%Y-%m-%d %H:%M")
     print(f"Saved hourly data ({method}) to {hourly_file.name}")
 
-    source = f"ECMWF IFS open data, run {run_start:%-d %b %Y %H} UTC"
+    source = f"ECMWF, run {run_start:%-d %b %Y %H} UTC"
     page = build_site.build(hourly, source=source)
     print(f"Website updated: {page}")
     return hourly

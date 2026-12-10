@@ -193,7 +193,7 @@ def build(df, source):
 
 def main():
     df = pd.read_csv(SAMPLE_DATA, parse_dates=["time"])
-    build(df, source="sample data generated in Python (not a real forecast)")
+    build(df, source="sample data generated in Python")
 
 
 if __name__ == "__main__":

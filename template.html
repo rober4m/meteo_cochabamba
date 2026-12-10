@@ -4,16 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cochabamba weather</title>
-<meta name="claude:search" content="A simple weather forecast page for Cochabamba, Bolivia, in CityStroom colours. It shows the current conditions, a 7 AM, 12 PM, 4 PM and 8 PM summary with temperature, humidity and rain, and hourly Plotly charts of temperature, relative humidity, cloud cover and precipitation. Styled like a national weather service forecast page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm public-service forecast, like a national weather office
-   IDEA: the SMHI forecast card, rebuilt for one city in CityStroom colours
-   PICTURE: big weather symbol for "now" beside four time-of-day columns, then hourly charts
-   COLOUR and TYPE: navy ink on white, sky tints, leaf for humidity, SMHI yellow for sun, warnings and "now"; Rethink Sans
-   LAYOUT: logo header, one bordered forecast card, charts below, navy footer */
+
 :root{color-scheme:light;--navy:#062740;--navy7:#0E3A5C;--navy9:#031829;--leaf:#7AAD42;--leaf7:#4E7D27;--leaf1:#E6F0D9;--sky:#BED5EA;--sky1:#EAF2F9;--yellow:#FFD500;--line:#D9E2EA}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 "Rethink Sans",Arial,sans-serif;overflow-x:clip}
@@ -128,7 +123,7 @@ footer span{color:var(--sky)}
     }
     </script>
   </section>
-  <p class="note">Forecast for $period from $source. The page picks the current hour automatically (Bolivia time, UTC−4). <span id="stale"></span></p>
+  <!-- <p class="note">Forecast for $period from $source. The page picks the current hour automatically (Bolivia time, UTC−4). <span id="stale"></span></p> -->
 </main>
 
 <footer><div class="wrap">
