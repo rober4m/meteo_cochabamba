@@ -1,0 +1,67 @@
+// Shows the forecast for the current hour in Cochabamba (Bolivia, UTC-4).
+// Runs on load and checks every minute, so the page stays right while it is open.
+{
+  const LABELS = { "sun": "Clear", "moon": "Clear", "partly-day": "Partly cloudy",
+                   "partly-night": "Partly cloudy", "cloud": "Cloudy", "rain": "Showers" };
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"];
+  const rows = DATA.rows;
+  const pad = n => String(n).padStart(2, "0");
+  const icon = (kind, size) => DATA.icons[kind].replace('width="48" height="48"', `width="${size}" height="${size}"`);
+  const hourLabel = time => { const h = +time.slice(11, 13); return `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`; };
+  const dayName = time => { const d = new Date(time + ":00Z"); return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
+
+  // Current hour in Bolivia as "YYYY-MM-DDTHH:00", whatever the viewer's own time zone is
+  const boliviaHour = () => {
+    const d = new Date(Date.now() - 4 * 3600 * 1000);
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:00`;
+  };
+
+  let shown = "";
+  const update = () => {
+    const nowKey = boliviaHour();
+    // Use the matching hour; outside the data range, use the first or last hour
+    const key = nowKey < rows[0].time ? rows[0].time : nowKey > rows.at(-1).time ? rows.at(-1).time : nowKey;
+    if (key === shown) return;
+    shown = key;
+    const cur = rows.find(r => r.time === key) || rows[0];
+    const day = cur.time.slice(0, 10);
+
+    document.getElementById("day").textContent = dayName(cur.time);
+    document.getElementById("now").innerHTML = `${icon(cur.kind, 150)}
+      <div><p class="at">At ${hourLabel(cur.time)}</p><p class="big">${cur.temp}°</p>
+      <ul><li>${LABELS[cur.kind]}</li><li>Relative humidity <b>${cur.rh}%</b></li>
+      <li>Cloud cover <b>${cur.cloud}%</b></li><li>Precipitation <b>${cur.mm} mm</b></li></ul></div>`;
+
+    document.getElementById("slots").innerHTML = DATA.slots.map(h => {
+      const r = rows.find(x => x.time === `${day}T${pad(h)}:00`);
+      if (!r) return `<div class="slot"><h3>${hourLabel(`${day}T${pad(h)}`)}</h3><p>No data</p></div>`;
+      return `<div class="slot"><h3>${hourLabel(r.time)}</h3>${icon(r.kind, 44)}
+        <p class="t">${r.temp}°</p><p class="rh">${r.rh}% RH</p><p class="mm"><b>${r.mm}</b> mm</p></div>`;
+    }).join("");
+
+    // Warning: first upcoming hour with heavy rain
+    const wet = rows.find(r => r.time >= key && r.mm >= DATA.heavy);
+    document.getElementById("warn").innerHTML = wet
+      ? `<div class="warn"><span class="dot">!</span><div><b>Warning</b><small>Yellow, heavy showers ${dayName(wet.time).split(" ")[0].slice(0, 3)} ${hourLabel(wet.time)}</small></div></div>`
+      : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>Cochabamba</small></div></div>`;
+
+    document.getElementById("stale").textContent = key === nowKey ? ""
+      : "The current time is outside the forecast period, so the nearest forecast hour is shown.";
+
+    // Move the yellow "now" line in the charts
+    const g = document.querySelector(".charts .plotly-graph-div");
+    if (g && window.Plotly && g.layout) {
+      const x = cur.time.replace("T", " ");
+      const u = {};
+      (g.layout.shapes || []).forEach((s, i) => { if (s.name === "now") { u[`shapes[${i}].x0`] = x; u[`shapes[${i}].x1`] = x; } });
+      (g.layout.annotations || []).forEach((a, i) => { if (a.name === "now") u[`annotations[${i}].x`] = x; });
+      Plotly.relayout(g, u);
+    }
+  };
+
+  update();
+  window.addEventListener("load", () => { shown = ""; update(); });
+  setInterval(update, 60 * 1000);
+}

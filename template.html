@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cochabamba weather</title>
+<meta name="claude:search" content="A simple weather forecast page for Cochabamba, Bolivia, in CityStroom colours. It shows the current conditions, a 7 AM, 12 PM, 4 PM and 8 PM summary with temperature, humidity and rain, and hourly Plotly charts of temperature, relative humidity, cloud cover and precipitation. Styled like a national weather service forecast page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm public-service forecast, like a national weather office
+   IDEA: the SMHI forecast card, rebuilt for one city in CityStroom colours
+   PICTURE: big weather symbol for "now" beside four time-of-day columns, then hourly charts
+   COLOUR and TYPE: navy ink on white, sky tints, leaf for humidity, SMHI yellow for sun, warnings and "now"; Rethink Sans
+   LAYOUT: logo header, one bordered forecast card, charts below, navy footer */
+:root{color-scheme:light;--navy:#062740;--navy7:#0E3A5C;--navy9:#031829;--leaf:#7AAD42;--leaf7:#4E7D27;--leaf1:#E6F0D9;--sky:#BED5EA;--sky1:#EAF2F9;--yellow:#FFD500;--line:#D9E2EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 "Rethink Sans",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:#F4F7FA;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;padding-block:14px;flex-wrap:wrap}
+header img{height:72px;width:auto;display:block}
+.warn{display:flex;align-items:center;gap:10px;line-height:1.2}
+.warn b{display:block;font-size:17px}.warn small{font-size:14px}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--yellow);border:3px solid var(--navy);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.warn.ok .dot{background:var(--leaf1)}
+.place{margin-inline-start:auto;font-size:14px;color:var(--navy7)}
+main.wrap{padding-block:32px 48px}
+.card{border:1px solid var(--line);border-radius:4px;padding:20px}
+.card h1{font-size:40px;line-height:1.05;margin:0 0 4px;font-weight:800}
+.sub{margin:0 0 18px;color:var(--navy7)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.now{background:var(--sky1);display:flex;align-items:center;justify-content:center;gap:28px;padding:28px 20px;flex-wrap:wrap}
+.now svg{width:clamp(110px,14vw,150px);height:auto}
+.now .at{font-weight:700;margin:0}
+.now .big{font-size:clamp(52px,7vw,72px);font-weight:800;line-height:1;margin:2px 0 6px}
+.now ul{list-style:none;margin:0;padding:0;font-size:15px}
+.now li b{font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slot{text-align:center;padding:4px 6px;border-inline-start:1px solid var(--line)}
+.slot:first-child{border:0}
+.slot h3{margin:0 0 6px;font-size:17px;white-space:nowrap}
+.slot p{margin:4px 0;white-space:nowrap}
+.slot .t{font-size:22px;font-weight:800;margin-top:8px}
+.slot .rh{color:var(--leaf7);font-weight:500}
+.slot .mm{color:var(--navy7)}.slot .mm b{font-size:18px;color:var(--navy)}
+.charts{margin-top:28px;border:1px solid var(--line);border-radius:4px;padding:16px 12px 4px}
+.charts h2{font-size:24px;margin:0 8px 4px}
+.charts .sub{margin:0 8px}
+.note{font-size:14px;color:var(--navy7);margin-top:14px}
+footer{background:var(--navy9);color:#fff;font-size:14px}
+footer .wrap{padding-block:22px;display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+footer span{color:var(--sky)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.touch{display:none}
+@media(hover:none){.mouse{display:none}.touch{display:inline}}
+@media(max-width:600px){
+  header .wrap{gap:12px;padding-block:10px}header img{height:44px}.place{display:none}
+  .warn b{font-size:15px}.warn small{font-size:13px}.dot{width:32px;height:32px;font-size:16px}
+  main.wrap{padding-inline:10px;padding-block:16px 32px}
+  .card{padding:14px 12px}.card h1{font-size:30px}.sub{margin-bottom:12px}
+  .grid{gap:14px}
+  .now{gap:16px;padding:18px 12px;flex-wrap:nowrap}.now svg{width:96px}.now .big{font-size:52px}.now ul{font-size:14px}
+  .slot{padding:2px 2px}.slot h3{font-size:14px}.slot .t{font-size:19px}.slot svg{width:34px;height:34px}
+  .slot p{font-size:14px}.slot .mm b{font-size:16px}
+  .charts{margin-top:16px;padding:12px 0 0;border-inline:0;border-radius:0}
+  .charts h2{font-size:21px;margin-inline:12px}.charts .sub{margin-inline:12px;font-size:14px}
+  .note{font-size:13px;padding-inline:2px}
+  footer .wrap{padding-block:16px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="data:image/png;base64,$logo" alt="CityStroom">
+  <div id="warn"></div>
+  <div class="place">Cochabamba, Bolivia · 2,558 m</div>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <h1>Cochabamba</h1>
+    <p class="sub" id="day"></p>
+    <div class="grid">
+      <div class="now" id="now"></div>
+      <div class="slots" id="slots"></div>
+    </div>
+  </section>
+
+  <section class="charts">
+    <h2>Hour by hour</h2>
+    <p class="sub">Today, tomorrow and the day after · <span class="mouse">hover</span><span class="touch">tap</span> the charts for exact values</p>
+    $chart
+    <script>
+    { // On narrow screens (phones): shorter charts, fewer ticks and symbols, short day names,
+      // and hour labels only under the last chart
+      const fit = () => {
+        const g = document.querySelector('.charts .plotly-graph-div');
+        if (!g || !window.Plotly || !g.layout) return;
+        const narrow = g.clientWidth < 620, u = {height: narrow ? 760 : 980};
+        const base = DATA.chart_hours > 49 ? 6 : 3;  // wider ticks for longer forecasts
+        for (const ax of ['xaxis', 'xaxis2', 'xaxis3', 'xaxis4']) {
+          u[ax + '.dtick'] = (narrow ? 2 * base : base) * 3600000;
+          if (ax !== 'xaxis4') u[ax + '.showticklabels'] = !narrow;
+        }
+        // Weather symbols: every second one on phones, drawn twice as wide so they stay readable
+        let k = 0;
+        (g.layout.images || []).forEach((im, i) => {
+          if (im.name !== 'symbol') return;
+          im._sx = im._sx || im.sizex;
+          u[`images[$${i}].visible`] = !narrow || k % 2 === 0;
+          u[`images[$${i}].sizex`] = narrow ? 2 * im._sx : im._sx;
+          k++;
+        });
+        // Day names: "Thursday 10 Dec" becomes "Thu 10"
+        (g.layout.annotations || []).forEach((a, i) => {
+          if (a.name !== 'day') return;
+          a._full = a._full || a.text;
+          const [day, num] = a._full.replace(/<\/?b>/g, '').split(' ');
+          u[`annotations[$${i}].text`] = narrow ? `<b>$${day.slice(0, 3)} $${num}</b>` : a._full;
+          u[`annotations[$${i}].font.size`] = narrow ? 12 : 13;
+        });
+        Plotly.relayout(g, u);
+      };
+      window.addEventListener('load', fit);
+      let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(fit, 200); });
+    }
+    </script>
+  </section>
+  <p class="note">Forecast for $period from $source. The page picks the current hour automatically (Bolivia time, UTC−4). <span id="stale"></span></p>
+</main>
+
+<footer><div class="wrap">
+  <div><b>CityStroom</b> <span>· Cochabamba weather</span></div>
+  <div><span>Forecast data: $source</span></div>
+</div></footer>
+<script>const DATA = $data;</script>
+<script>$script</script>
+</body>
+</html>
