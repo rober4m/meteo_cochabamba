@@ -49,19 +49,27 @@
 
     document.getElementById("stale").textContent = key === nowKey ? ""
       : "The current time is outside the forecast period, so the nearest forecast hour is shown.";
-
-    // Move the yellow "now" line in the charts
-    const g = document.querySelector(".charts .plotly-graph-div");
-    if (g && window.Plotly && g.layout) {
-      const x = cur.time.replace("T", " ");
-      const u = {};
-      (g.layout.shapes || []).forEach((s, i) => { if (s.name === "now") { u[`shapes[${i}].x0`] = x; u[`shapes[${i}].x1`] = x; } });
-      (g.layout.annotations || []).forEach((a, i) => { if (a.name === "now") u[`annotations[${i}].x`] = x; });
-      Plotly.relayout(g, u);
-    }
   };
 
-  update();
-  window.addEventListener("load", () => { shown = ""; update(); });
-  setInterval(update, 60 * 1000);
+  // Move the yellow "now" line in the charts to the current Bolivia time (to the minute),
+  // kept inside the visible chart range
+  const moveNow = () => {
+    const g = document.querySelector(".charts .plotly-graph-div");
+    if (!g || !window.Plotly || !g.layout || !g.layout.xaxis) return;
+    const ms = s => new Date(String(s).replace(" ", "T") + "Z").getTime();  // Bolivia wall time as UTC ms
+    const [lo, hi] = (g.layout.xaxis.range || []).map(ms);
+    let t = Date.now() - 4 * 3600 * 1000;
+    if (lo && hi) t = Math.min(Math.max(t, lo), hi);
+    const d = new Date(t);
+    const x = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+    const u = {};
+    (g.layout.shapes || []).forEach((s, i) => { if (s.name === "now") { u[`shapes[${i}].x0`] = x; u[`shapes[${i}].x1`] = x; } });
+    (g.layout.annotations || []).forEach((a, i) => { if (a.name === "now") u[`annotations[${i}].x`] = x; });
+    if (Object.keys(u).length) Plotly.relayout(g, u);
+  };
+
+  const tick = () => { update(); moveNow(); };
+  tick();
+  window.addEventListener("load", () => { shown = ""; tick(); });
+  setInterval(tick, 60 * 1000);
 }
