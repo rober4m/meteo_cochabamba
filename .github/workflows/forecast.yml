@@ -1,0 +1,43 @@
+name: Update forecast
+
+on:
+  schedule:
+    # UTC. ECMWF open data appears roughly 7–9 h after a run starts:
+    # 09:15 picks up the 00 UTC run, 15:15 the 06 UTC run.
+    - cron: "15 9,15 * * *"
+  workflow_dispatch:            # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write               # lets the job push the new page
+
+concurrency:
+  group: forecast               # never two runs at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Download, build and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python processing_ecmwf.py -o publish_forecast
+
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log
+          path: run.log
+          retention-days: 7

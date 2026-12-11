@@ -25,7 +25,7 @@ import build_site
 ### Logging info
 from omegaconf import OmegaConf
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-8s %(message)s",
-                    handlers=[logging.StreamHandler(), logging.FileHandler("run.log")])
+                    handlers=[logging.StreamHandler(), logging.FileHandler(Path(__file__).parent / "run.log")])
 logger = logging.getLogger(__name__)
 
 HERE = Path(__file__).parent
@@ -87,7 +87,7 @@ def download(cfg):
         "levtype": "sfc",
         "param": variables,
         "date": date,
-        "step": list(range(0, 97, 3)),
+        "step": list(range(0, 91, 3)),   # 06z/18z open-data runs only go to 90 h
     }
     print(f"Downloading IFS data for {CITY}")
 
@@ -212,11 +212,19 @@ def run_git(cfg) -> None:
     date = dt.date.today()
     message = f"add git function: {date}"
     git("add", "--all")
+    # Nothing new (e.g. same IFS run as last time): commit would fail, so stop here
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=HERE).returncode == 0:
+        logger.info("No changes to commit")
+        return
     git("commit", "-m", message)
     git("push")
 
+def publish_forecast(cfg):
+    download(cfg)
+    process(cfg)
+    run_git(cfg)
 
-OPERATIONS = {"test": test, "download": download, "process": process, "run_git": run_git}
+OPERATIONS = {"test": test, "download": download, "process": process, "run_git": run_git, "publish_forecast":publish_forecast}
 
 if __name__ == "__main__":
     main()
