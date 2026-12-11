@@ -100,7 +100,7 @@ def download(cfg):
             break
         
         except Exception:
-            logger.info(f"{run:02d}z not available, trying the previous run")
+            logger.exception(f"{run:02d}z not available, trying the previous run")
             time.sleep(4)
     else:
         raise RuntimeError("No IFS run available today! :(")
