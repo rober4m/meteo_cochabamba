@@ -200,33 +200,23 @@ def process(cfg):
     print(f"Website updated: {page}")
     return hourly
 
+def git(*arg):
+    res = subprocess.run(["git", *arg], cwd=HERE, check=True, 
+                            capture_output=True, text=True)
+    logger.info(res.stdout.strip())
+    return res
 
-def git_actions(cfg) -> None:
+
+def run_git(cfg) -> None:
     logger.info("Running git step")
-
-    remote = cfg.get("git_remote", "origin")
-    message = f"Update {CITY} forecast page ({dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC)"
-
-    try:
-        run_git("add", SITE_DIR)
-        # Nothing staged means the page did not change: no commit needed
-        if run_git("diff", "--cached", "--quiet", check=False).returncode == 0:
-            print("Site unchanged, nothing to push")
-            return
-        run_git("commit", "-m", message)
-        run_git("push", remote, "HEAD")
-    except subprocess.CalledProcessError as e:
-        logger.error(f"git {e.cmd[3]} failed: {e.stderr.strip()}")
-        sys.exit(1)
-
-    print(f"Pushed site to {remote}: {message}")
+    date = dt.date.today()
+    message = f"add git function: {date}"
+    git("add", "--all")
+    git("commit", "-m", message)
+    git("push")
 
 
-def run_git(*args, check=True) -> subprocess.CompletedProcess:
-    """Run a git command in the project folder."""
-    return subprocess.run(["git", "-C", HERE, *map(str, args)], check=check, capture_output=True, text=True)
-
-OPERATIONS = {"test": test, "download": download, "process": process, "git_actions": git_actions}
+OPERATIONS = {"test": test, "download": download, "process": process, "run_git": run_git}
 
 if __name__ == "__main__":
     main()
