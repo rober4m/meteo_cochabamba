@@ -47,7 +47,8 @@
       ? `<div class="warn"><span class="dot">!</span><div><b>Warning</b><small>Yellow, heavy showers ${dayName(wet.time).split(" ")[0].slice(0, 3)} ${hourLabel(wet.time)}</small></div></div>`
       : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>Cochabamba</small></div></div>`;
 
-    document.getElementById("stale").textContent = key === nowKey ? ""
+    const stale = document.getElementById("stale");  // optional: the note may be left out of the page
+    if (stale) stale.textContent = key === nowKey ? ""
       : "The current time is outside the forecast period, so the nearest forecast hour is shown.";
   };
 
@@ -68,7 +69,11 @@
     if (Object.keys(u).length) Plotly.relayout(g, u);
   };
 
-  const tick = () => { update(); moveNow(); };
+  // Each step runs on its own, so an error in one never stops the other or the timer
+  const tick = () => {
+    try { update(); } catch (e) { console.error(e); }
+    try { moveNow(); } catch (e) { console.error(e); }
+  };
   tick();
   window.addEventListener("load", () => { shown = ""; tick(); });
   setInterval(tick, 60 * 1000);
