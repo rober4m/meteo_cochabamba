@@ -103,7 +103,7 @@ def download(cfg):
         raise RuntimeError("No IFS run available today! :(")
 
     DATA_DIR.mkdir(exist_ok=True)
-    ds.to_target("file", DATA_DIR / f"ifs_raw_{CITY.lower()}.grib2")
+    # ds.to_target("file", DATA_DIR / f"ifs_raw_{CITY.lower()}.grib2")
 
     # Take the grid point nearest to the city
     xr_ds = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest")
