@@ -96,14 +96,17 @@ def download(cfg):
         try:
             request["time"] = run
             ds = ekd.from_source("ecmwf-open-data", request)
+            time.sleep(10)
             break
+        
         except Exception:
             print(f"{run:02d}z not available, trying the previous run")
+            time.sleep(4)
     else:
         raise RuntimeError("No IFS run available today! :(")
 
     DATA_DIR.mkdir(exist_ok=True)
-    # ds.to_target("file", DATA_DIR / f"ifs_raw_{CITY.lower()}.grib2")
+    ds.to_target("file", DATA_DIR / f"ifs_raw_{CITY.lower()}.grib2")
 
     # Take the grid point nearest to the city
     xr_ds = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest")
@@ -210,7 +213,7 @@ def git(*arg):
 def run_git(cfg) -> None:
     logger.info("Running git step")
     date = dt.date.today()
-    message = f"add git function: {date}"
+    message = f"update forecast for {date}"
     git("add", "--all")
     # Nothing new (e.g. same IFS run as last time): commit would fail, so stop here
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=HERE).returncode == 0:
