@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 import datetime as dt
+import time
 import argparse
 import logging
 import subprocess
@@ -89,18 +90,17 @@ def download(cfg):
         "date": date,
         "step": list(range(0, 91, 3)),   # 06z/18z open-data runs only go to 90 h
     }
-    print(f"Downloading IFS data for {CITY}")
+    logger.info(f"Downloading IFS data for {CITY}")
 
     # Try the newest run first, fall back to the previous one
     for run in [6, 0]:
         try:
             request["time"] = run
             ds = ekd.from_source("ecmwf-open-data", request)
-            time.sleep(10)
             break
         
         except Exception:
-            print(f"{run:02d}z not available, trying the previous run")
+            logger.info(f"{run:02d}z not available, trying the previous run")
             time.sleep(4)
     else:
         raise RuntimeError("No IFS run available today! :(")
@@ -128,7 +128,7 @@ def download(cfg):
     # Keep the native 3-hourly values; the process step makes them hourly
     out_file = DATA_DIR / f"{CITY.lower()}_ifs_{date}_{run:02d}z_3hourly.csv"
     native.to_csv(out_file, index=False, date_format="%Y-%m-%d %H:%M")
-
+    logger.info("Saving data in csv")
     print(f"Saved 3-hourly data to {out_file}")
     return native
 
