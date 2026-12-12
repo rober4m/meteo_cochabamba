@@ -1,14 +1,15 @@
 """ECMWF IFS pipeline for the Cochabamba weather page.
 
 Usage:
-    python processing_ecmwf.py -o download
-    python processing_ecmwf.py -o process
+    python processing_ecmwf.py -o download            # IFS run -> hourly CSV in data/
+    python processing_ecmwf.py -o process             # hourly CSV -> site/index.html
     python processing_ecmwf.py -o process -c myconfig
+    python processing_ecmwf.py -o run_git
+    python processing_ecmwf.py -o publish_forecast    # all three steps
 
 Config keys (YAML in etc/, all optional):
-    forecast_file: 3-hourly CSV in data/ to process (default: the newest)
-    interpolation: pchip (default), cubicspline or linear
-    python processing_ecmwf.py -o git_actions
+    interpolation: pchip (default), cubicspline or linear (download step)
+    forecast_file: hourly CSV in data/ to process (default: the newest)
 """
 import earthkit.data as ekd
 import numpy as np
@@ -75,22 +76,22 @@ def test(cfg):
 
 
 def download(cfg):
+    """Download the latest IFS run, interpolate it to hourly and save it as a CSV in data/."""
     logger.info("Running download step")
-
+    method = cfg.get("interpolation", "pchip")
     date = dt.date.today()
-
     # variables = ["2m_temperature", "total_precipitation", "2m_dew_point", "total_cloud_cover"]
-    variables = ["2t", "tp", "2d", "tcc"]
+    # variables = ["2t", "tp", "2d", "tcc"]
 
     request = {
         "stream": "oper",
         "type": "fc",
         "levtype": "sfc",
-        "param": variables,
+        "param": ["2t", "tp", "2d", "tcc"],     # 2 m temperature, total precip, 2 m dew point, total cloud cover
         "date": date,
-        "step": list(range(0, 91, 3)),   # 06z/18z open-data runs only go to 90 h
+        "step": list(range(0, 91, 3)),          # 06z/18z open-data runs only go to 90 h
     }
-    logger.info(f"Downloading IFS data for {CITY}")
+    logger.info(f"Downloading IFS data for {date}")
 
     # Try the newest run first, fall back to the previous one
     for run in [6, 0]:
@@ -98,7 +99,6 @@ def download(cfg):
             request["time"] = run
             ds = ekd.from_source("ecmwf-open-data", request)
             break
-        
         except Exception:
             logger.exception(f"{run:02d}z not available, trying the previous run")
             time.sleep(4)
@@ -106,41 +106,31 @@ def download(cfg):
         raise RuntimeError("No IFS run available today! :(")
 
     DATA_DIR.mkdir(exist_ok=True)
-    ds.to_target("file", DATA_DIR / f"ifs_raw_{CITY.lower()}.grib2")
+    ds.to_target("file", DATA_DIR / f"ifs_raw_{date}.grib2")
 
     # Take the grid point nearest to the city
-    xr_ds = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest")
-    df = xr_ds.to_dataframe().reset_index()
+    df = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest").to_dataframe().reset_index()
+    run_start = pd.Timestamp(date) + pd.Timedelta(hours=run)     # UTC
+    hourly = to_hourly(to_native(df, run_start), method)
 
-    # Convert units
+    out_file = DATA_DIR / f"{CITY.lower()}_ifs_{date}_{run:02d}z_hourly.csv"
+    hourly.to_csv(out_file, index=False, date_format="%Y-%m-%d %H:%M")
+    logger.info(f"Saved hourly data ({method}) to {out_file.name}")
+    return hourly
+
+
+def to_native(df: pd.DataFrame, run_start: pd.Timestamp) -> pd.DataFrame:
+    """The raw IFS steps (3-hourly) in local time, with the page's units and column names."""
     t = df["2t"] - 273.15                   # K -> °C
     td = df["2d"] - 273.15
-    df["temperature"] = t
-    df["relative_humidity"] = 100 * np.exp(17.625 * td / (243.04 + td)) / np.exp(17.625 * t / (243.04 + t))
-    df["precipitation"] = (df["tp"] * 1000).diff().clip(lower=0).fillna(0)  # accumulated m -> mm per step
-    df["cloud_cover"] = df["tcc"] * 100     # 0-1 -> %
-
-    # Correct UTC time to local time: run start + forecast step, shifted to Bolivia time
-    run_start = pd.Timestamp(date) + pd.Timedelta(hours=run)     # UTC
-    df["time"] = run_start + pd.to_timedelta(df["step"]) + UTC_OFFSET
-    native = to_native(df)
-
-    # Keep the native 3-hourly values; the process step makes them hourly
-    out_file = DATA_DIR / f"{CITY.lower()}_ifs_{date}_{run:02d}z_3hourly.csv"
-    native.to_csv(out_file, index=False, date_format="%Y-%m-%d %H:%M")
-    logger.info("Saving data in csv")
-    print(f"Saved 3-hourly data to {out_file}")
-    return native
-
-
-def to_native(df: pd.DataFrame) -> pd.DataFrame:
-    """The IFS steps (3-hourly, local time) in the page's units and column names."""
     return pd.DataFrame({
-        "time": df["time"],
-        "temperature_c": df["temperature"],
-        "rh_pct": df["relative_humidity"].clip(0, 100),
-        "cloud_pct": df["cloud_cover"],
-        "precip_mm": df["precipitation"],    # rain in the step ending at this time
+        # run start (UTC) + forecast step, shifted to Bolivia time
+        "time": run_start + pd.to_timedelta(df["step"]) + UTC_OFFSET,
+        "temperature_c": t,
+        "rh_pct": (100 * np.exp(17.625 * td / (243.04 + td)) / np.exp(17.625 * t / (243.04 + t))).clip(0, 100),
+        "cloud_pct": df["tcc"] * 100,       # 0-1 -> %
+        # accumulated m -> mm of rain in the step ending at this time
+        "precip_mm": (df["tp"] * 1000).diff().clip(lower=0).fillna(0),
     }).reset_index(drop=True)
 
 
@@ -173,35 +163,29 @@ def to_hourly(native: pd.DataFrame, method: str = "pchip") -> pd.DataFrame:
 
 
 def process(cfg):
+    """Build the website from the newest hourly forecast (or the one named in the config)."""
     logger.info("Running process step")
 
-    # Latest forecast file, or the one named in the config (file name in data/)
     forecast_file = cfg.get("forecast_file")
     if forecast_file:
         csv_file = DATA_DIR / forecast_file
     else:
-        files = sorted(DATA_DIR.glob(f"{CITY.lower()}_ifs_*z_3hourly.csv"))
+        files = sorted(DATA_DIR.glob(f"{CITY.lower()}_ifs_*z_hourly.csv"))
         if not files:
             raise FileNotFoundError(f"No IFS forecast in {DATA_DIR}, run the download step first")
         csv_file = files[-1]
-    print(f"Processing {csv_file.name}")
+    logger.info(f"Processing {csv_file.name}")
 
-    # The run start comes from the file name: <city>_ifs_<YYYY-MM-DD>_<HH>z_3hourly.csv
+    # The run start comes from the file name: <city>_ifs_<YYYY-MM-DD>_<HH>z_hourly.csv
     _, _, date, run, _ = csv_file.stem.split("_")
     run_start = pd.Timestamp(f"{date} {run[:2]}:00")     # UTC
 
-    # 3-hourly, already in Bolivia time (done in the download step) -> hourly
-    method = cfg.get("interpolation", "pchip")
-    native = pd.read_csv(csv_file, parse_dates=["time"])
-    hourly = to_hourly(native, method)
-    hourly_file = csv_file.with_name(csv_file.name.replace("_3hourly", "_hourly"))
-    hourly.to_csv(hourly_file, index=False, date_format="%Y-%m-%d %H:%M")
-    print(f"Saved hourly data ({method}) to {hourly_file.name}")
-
+    hourly = pd.read_csv(csv_file, parse_dates=["time"])
     source = f"ECMWF, run {run_start:%-d %b %Y %H} UTC"
     page = build_site.build(hourly, source=source)
-    print(f"Website updated: {page}")
+    logger.info(f"Website updated: {page}")
     return hourly
+
 
 def git(*arg):
     res = subprocess.run(["git", *arg], cwd=HERE, check=True, 
