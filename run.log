@@ -5,3 +5,10 @@
 2026-12-11 18:18:28,082 INFO     Saving data in csv
 2026-12-11 18:18:28,082 INFO     Running process step
 2026-12-11 18:18:28,419 INFO     Running git step
+2026-12-12 12:41:31,328 INFO     Running download step
+2026-12-12 12:41:31,328 INFO     Downloading IFS data for Cochabamba
+2026-12-12 12:41:31,463 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-12 12:41:47,961 INFO     Downloading <multiple>
+2026-12-12 12:43:28,008 INFO     Saving data in csv
+2026-12-12 12:43:28,008 INFO     Running process step
+2026-12-12 12:43:28,444 INFO     Running git step
