@@ -3,8 +3,8 @@ name: Update forecast
 on:
   schedule:
     # UTC. ECMWF open data appears roughly 7–9 h after a run starts:
-    # 6:11 am running only one per day
-    - cron: "11 6 * * *"
+    # 6:53 am running only one per day
+    - cron: "11 7 * * *"
   workflow_dispatch:            # "Run workflow" button in the Actions tab
 
 permissions:
