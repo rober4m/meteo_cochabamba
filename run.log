@@ -51,3 +51,12 @@
 2026-12-15 12:41:06,413 INFO     Processing cochabamba_ifs_2026-12-15_06z_hourly.csv
 2026-12-15 12:41:06,600 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/site/index.html
 2026-12-15 12:41:06,601 INFO     Running git step
+2026-12-16 17:13:23,610 INFO     Running download step
+2026-12-16 17:13:23,611 INFO     Downloading IFS data for 2026-12-16
+2026-12-16 17:13:23,744 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-16 17:13:40,534 INFO     Downloading <multiple>
+2026-12-16 17:15:00,817 INFO     Saved hourly data (pchip) to cochabamba_ifs_2026-12-16_06z_hourly.csv
+2026-12-16 17:15:00,817 INFO     Running process step
+2026-12-16 17:15:00,818 INFO     Processing cochabamba_ifs_2026-12-16_06z_hourly.csv
+2026-12-16 17:15:01,141 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/site/index.html
+2026-12-16 17:15:01,141 INFO     Running git step
