@@ -1,4 +1,4 @@
-"""Build the CityStroom Cochabamba weather page (site/index.html) from hourly data.
+"""Build a CityStroom city weather page from hourly data.
 
 Real forecast (called from the pipeline):
     python processing_ecmwf.py -o process
@@ -17,6 +17,7 @@ from string import Template
 
 import pandas as pd
 import plotly.graph_objects as go
+from omegaconf import OmegaConf
 from plotly.subplots import make_subplots
 
 HERE = Path(__file__).parent
@@ -24,6 +25,7 @@ SAMPLE_DATA = HERE / "data" / "cochabamba_hourly.csv"
 OUT = HERE / "site" / "index.html"
 LOGO = HERE / "site" / "logo.png"
 TEMPLATE = HERE / "template.html"
+CITIES = HERE / "etc" / "cities.yml"
 
 SLOT_HOURS = [7, 12, 16, 20]      # the four columns in the main box
 HEAVY_RAIN_MM = 5                 # hourly rain that triggers the yellow warning
@@ -160,10 +162,11 @@ def chart_window(df, today):
 
 
 # ---------- page ----------
-def build(df, source):
-    """Write site/index.html from an hourly DataFrame (columns as in the module docstring).
+def build(df, source, out_site, city):
+    """Write the page out_site from an hourly DataFrame (columns as in the module docstring).
 
     source: short text naming where the forecast comes from, shown on the page.
+    city: entry from etc/cities.yml; its name and altitude (m) are shown on the page.
     """
     df = df.copy()
     df["kind"] = [icon_kind(c, p, t.hour) for c, p, t in zip(df.cloud_pct, df.precip_mm, df.time)]
@@ -179,21 +182,27 @@ def build(df, source):
     icons = {k: icon_svg(k) for k in ["sun", "moon", "cloud", "partly-day", "partly-night", "rain"]}
     page = Template((TEMPLATE).read_text()).substitute(
         logo=base64.b64encode(LOGO.read_bytes()).decode(),
-        data=json.dumps(dict(rows=rows, icons=icons, slots=SLOT_HOURS, heavy=HEAVY_RAIN_MM,
+        city=city.name,
+        altitude=f"{city.altitude:,}",
+        data=json.dumps(dict(city=city.name, rows=rows, icons=icons, slots=SLOT_HOURS, heavy=HEAVY_RAIN_MM,
                                chart_hours=len(chart_df))),
         chart=make_chart(chart_df, now),
         script=(HERE / "page.js").read_text(),
         period=f"{df.time.iloc[0]:%-d %b} to {df.time.iloc[-1]:%-d %b %Y}",
         source=source,
     )
-    OUT.write_text(page)
-    print(f"Wrote {OUT} ({len(page) / 1024:.0f} KB)")
-    return OUT
+    out_site.write_text(page)
+    print(f"Wrote {out_site} ({len(page) / 1024:.0f} KB)")
+    return out_site
 
 
 def main():
     df = pd.read_csv(SAMPLE_DATA, parse_dates=["time"])
-    build(df, source="sample data generated in Python")
+    # The sample dates are fixed: move them so the first day is today (Bolivia time)
+    today = pd.Timestamp(datetime.now(timezone(timedelta(hours=-4))).date())
+    df["time"] += today - df.time.iloc[0].normalize()
+    city = OmegaConf.load(CITIES).cochabamba     # the sample data is for Cochabamba
+    build(df, source="sample data generated in Python", out_site=OUT, city=city)
 
 
 if __name__ == "__main__":

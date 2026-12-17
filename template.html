@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cochabamba weather</title>
+<title>$city weather</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -70,12 +70,12 @@ footer span{color:var(--sky)}
 <header><div class="wrap">
   <img src="data:image/png;base64,$logo" alt="CityStroom">
   <div id="warn"></div>
-  <div class="place">Cochabamba, Bolivia · 2,558 m</div>
+  <div class="place">$city, Bolivia · $altitude m</div>
 </div></header>
 
 <main class="wrap">
   <section class="card">
-    <h1>Cochabamba</h1>
+    <h1>$city</h1>
     <p class="sub" id="day"></p>
     <div class="grid">
       <div class="now" id="now"></div>
@@ -126,7 +126,7 @@ footer span{color:var(--sky)}
 </main>
 
 <footer><div class="wrap">
-  <div><b>CityStroom</b> <span>· Cochabamba weather</span></div>
+  <div><b>CityStroom</b> <span>· $city weather</span></div>
   <div><span>Forecast data: $source</span></div>
 </div></footer>
 <script>const DATA = $data;</script>

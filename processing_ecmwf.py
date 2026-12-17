@@ -33,10 +33,7 @@ logger = logging.getLogger(__name__)
 HERE = Path(__file__).parent
 CONFIG_DIR = HERE / "etc"
 DATA_DIR = HERE / "data"
-SITE_DIR = HERE / "site"
 
-CITY = "Cochabamba"
-LAT, LON = -17.40125, -66.16757
 UTC_OFFSET = pd.Timedelta(hours=-4)     # Bolivia time, no daylight saving
 
 ### Parser section
@@ -54,17 +51,17 @@ def main() -> None:
     OPERATIONS[args.operation](cfg)
 
 #### Config loader
-def load_config(path: str | None) -> OmegaConf:
+def load_config(name: str | None) -> OmegaConf:
     """Load YAML config from etc/, or return empty config if none given."""
-    if path is None:
+    if name is None:
         return OmegaConf.create({})
 
-    if not path.endswith((".yaml", ".yml")):
-        path += ".yaml"
+    path = Path(name).with_suffix(".yml")
 
-    config_path = CONFIG_DIR / path
-    if not config_path.exists():
-        raise FileNotFoundError(f"Config file not found: {config_path}")
+    config_path = path if path.is_absolute() else CONFIG_DIR / path
+    if not config_path.is_file():
+        available = sorted(p.stem for p in CONFIG_DIR.glob("*.yml"))
+        raise FileNotFoundError(f"Config not found: {config_path}. Available: {available}")
 
     return OmegaConf.load(config_path)
 
@@ -73,6 +70,13 @@ def test(cfg):
     logger.info("Test function")
     print("Things are working...")
     print(dt.date.today())
+    city = load_config('cities')
+    print(city.santacruz.lat)
+    cities = [city.cochabamba, city.santacruz]
+    for cc in cities:
+        LAT = cc.lat
+        LON = cc.lon
+        logger.info(f'Processing : {cc.name}')
 
 
 def download(cfg):
@@ -94,7 +98,7 @@ def download(cfg):
     logger.info(f"Downloading IFS data for {date}")
 
     # Try the newest run first, fall back to the previous one
-    for run in [6, 0]:
+    for run in [12, 6, 0]:
         try:
             request["time"] = run
             ds = ekd.from_source("ecmwf-open-data", request)
@@ -106,17 +110,24 @@ def download(cfg):
         raise RuntimeError("No IFS run available today! :(")
 
     DATA_DIR.mkdir(exist_ok=True)
-    ds.to_target("file", DATA_DIR / f"ifs_raw_{date}.grib2")
+    # ds.to_target("file", DATA_DIR / f"ifs_raw_{date}_{run}.grib2")
 
     # Take the grid point nearest to the city
-    df = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest").to_dataframe().reset_index()
-    run_start = pd.Timestamp(date) + pd.Timedelta(hours=run)     # UTC
-    hourly = to_hourly(to_native(df, run_start), method)
+    city = load_config('cities')
+    cities = [city.cochabamba, city.santacruz]
+    for cc in cities:
+        LAT = cc.lat
+        LON = cc.lon
+        CITY = cc.code
+        logger.info(f"Processing forecast for: {cc.name}")
+        df = ds.to_xarray().sel(latitude=LAT, longitude=LON, method="nearest").to_dataframe().reset_index()
+        run_start = pd.Timestamp(date) + pd.Timedelta(hours=run)     # UTC
+        hourly = to_hourly(to_native(df, run_start), method)
 
-    out_file = DATA_DIR / f"{CITY.lower()}_ifs_{date}_{run:02d}z_hourly.csv"
-    hourly.to_csv(out_file, index=False, date_format="%Y-%m-%d %H:%M")
-    logger.info(f"Saved hourly data ({method}) to {out_file.name}")
-    return hourly
+        out_file = DATA_DIR / f"{CITY.lower()}_ifs_{date}_{run:02d}z_hourly.csv"
+        hourly.to_csv(out_file, index=False, date_format="%Y-%m-%d %H:%M")
+        logger.info(f"Saved hourly data ({method}) to {out_file.name}")
+    return 
 
 
 def to_native(df: pd.DataFrame, run_start: pd.Timestamp) -> pd.DataFrame:
@@ -166,25 +177,34 @@ def process(cfg):
     """Build the website from the newest hourly forecast (or the one named in the config)."""
     logger.info("Running process step")
 
-    forecast_file = cfg.get("forecast_file")
-    if forecast_file:
-        csv_file = DATA_DIR / forecast_file
-    else:
-        files = sorted(DATA_DIR.glob(f"{CITY.lower()}_ifs_*z_hourly.csv"))
-        if not files:
-            raise FileNotFoundError(f"No IFS forecast in {DATA_DIR}, run the download step first")
-        csv_file = files[-1]
-    logger.info(f"Processing {csv_file.name}")
+    city = load_config('cities')
+    city = load_config('cities')
+    cities = [city.cochabamba, city.santacruz]
+    for cc in cities:
+        CITY = cc.code
+        forecast_file = cfg.get("forecast_file")
+        if forecast_file:
+            csv_file = DATA_DIR / forecast_file
+        else:
+            files = sorted(DATA_DIR.glob(f"{CITY.lower()}_ifs_*z_hourly.csv"))
+            if not files:
+                raise FileNotFoundError(f"No IFS forecast in {DATA_DIR}, run the download step first")
+            csv_file = files[-1]
+        logger.info(f"Processing {csv_file.name}")
 
-    # The run start comes from the file name: <city>_ifs_<YYYY-MM-DD>_<HH>z_hourly.csv
-    _, _, date, run, _ = csv_file.stem.split("_")
-    run_start = pd.Timestamp(f"{date} {run[:2]}:00")     # UTC
+        # The run start comes from the file name: <city>_ifs_<YYYY-MM-DD>_<HH>z_hourly.csv
+        _, _, date, run, _ = csv_file.stem.split("_")
+        run_start = pd.Timestamp(f"{date} {run[:2]}:00")     # UTC
+        logger.info(f"Processing... {run_start}")
 
-    hourly = pd.read_csv(csv_file, parse_dates=["time"])
-    source = f"ECMWF, run {run_start:%-d %b %Y %H} UTC"
-    page = build_site.build(hourly, source=source)
-    logger.info(f"Website updated: {page}")
-    return hourly
+        hourly = pd.read_csv(csv_file, parse_dates=["time"])
+        source = f"ECMWF, run {run_start:%-d %b %Y %H} UTC"
+        out_dir = HERE / cc.page_dir 
+        out_dir.mkdir(exist_ok=True, parents=True)
+        out_site = out_dir / "index.html"
+        page = build_site.build(hourly, source=source, out_site=out_site, city=cc)
+        logger.info(f"Website updated: {page}")
+    return 
 
 
 def git(*arg):

@@ -1,0 +1,24 @@
+# generated forecast data (the raw GRIB file is ~50 MB)
+data/
+run.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+run_forecast.sh
+
+# local secrets, if ever added
+.env
+
+# kept local on purpose
+make_sample_data.py
+IMPROVEMENT_PLAN.md
+README.md
+cron.log

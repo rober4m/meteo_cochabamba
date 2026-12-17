@@ -69,3 +69,78 @@
 2026-12-16 20:31:49,832 INFO     Processing cochabamba_ifs_2026-12-16_06z_hourly.csv
 2026-12-16 20:31:50,096 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/site/index.html
 2026-12-16 20:31:50,096 INFO     Running git step
+2026-12-16 14:35:16,545 INFO     Test function
+2026-12-16 14:35:33,374 INFO     Test function
+2026-12-16 14:35:56,368 INFO     Test function
+2026-12-16 14:36:01,725 INFO     Test function
+2026-12-16 14:36:16,824 INFO     Test function
+2026-12-16 14:36:46,914 INFO     Test function
+2026-12-16 14:38:09,982 INFO     Test function
+2026-12-16 14:50:29,500 INFO     Test function
+2026-12-16 14:50:44,348 INFO     Test function
+2026-12-16 15:37:40,984 INFO     Test function
+2026-12-16 15:37:54,618 INFO     Test function
+2026-12-16 15:38:28,382 INFO     Test function
+2026-12-16 15:39:52,216 INFO     Test function
+2026-12-16 15:41:11,951 INFO     Test function
+2026-12-16 15:49:46,509 INFO     Test function
+2026-12-16 15:50:21,922 INFO     Test function
+2026-12-16 15:50:41,000 INFO     Test function
+2026-12-16 15:51:41,809 INFO     Test function
+2026-12-16 15:52:06,547 INFO     Test function
+2026-12-16 15:52:06,549 INFO     Processing :
+2026-12-16 15:52:06,549 INFO     Processing :
+2026-12-16 15:52:45,966 INFO     Test function
+2026-12-16 15:53:07,640 INFO     Test function
+2026-12-16 15:55:46,000 INFO     Test function
+2026-12-16 15:57:21,364 INFO     Test function
+2026-12-16 15:57:52,205 INFO     Test function
+2026-12-16 15:58:36,768 INFO     Test function
+2026-12-16 15:58:48,382 INFO     Test function
+2026-12-16 15:58:48,384 INFO     Processing : Cochabamba
+2026-12-16 15:58:48,384 INFO     Processing : Santa Cruz
+2026-12-16 16:04:30,137 INFO     Test function
+2026-12-16 16:04:30,139 INFO     Processing : Cochabamba
+2026-12-16 16:04:30,139 INFO     Processing : Santa Cruz
+2026-12-16 19:54:50,430 INFO     Running process step
+2026-12-16 19:57:08,096 INFO     Running download step
+2026-12-16 19:57:08,097 INFO     Downloading IFS data for 2026-12-16
+2026-12-16 19:57:08,316 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-16 19:57:41,397 INFO     Running download step
+2026-12-16 19:57:41,397 INFO     Downloading IFS data for 2026-12-16
+2026-12-16 19:57:41,482 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-16 19:58:20,056 INFO     Downloading <multiple>
+2026-12-16 20:07:40,863 INFO     Processing forecast for: Cochabamba
+2026-12-16 20:07:43,665 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:07:43,665 INFO     Processing forecast for: Santa Cruz
+2026-12-16 20:07:44,608 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:08:50,642 INFO     Running process step
+2026-12-16 20:08:50,647 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:08:50,647 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:11:16,755 INFO     Running process step
+2026-12-16 20:11:16,760 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:11:16,761 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:11:40,782 INFO     Running process step
+2026-12-16 20:11:40,786 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:11:40,787 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:11:55,462 INFO     Running process step
+2026-12-16 20:11:55,466 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:11:55,467 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:11:55,743 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-16 20:11:55,743 INFO     Processing scz_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:11:55,743 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:11:55,878 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-16 20:38:09,198 INFO     Running process step
+2026-12-16 20:38:09,204 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:38:09,205 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:38:09,439 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-16 20:38:09,439 INFO     Processing scz_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:38:09,439 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:38:09,569 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-16 20:47:07,289 INFO     Running process step
+2026-12-16 20:47:07,293 INFO     Processing cbba_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:47:07,294 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:47:07,516 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-16 20:47:07,517 INFO     Processing scz_ifs_2026-12-16_12z_hourly.csv
+2026-12-16 20:47:07,517 INFO     Processing... 2026-12-16 12:00:00
+2026-12-16 20:47:07,642 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html

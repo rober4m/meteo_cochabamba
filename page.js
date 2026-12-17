@@ -1,4 +1,4 @@
-// Shows the forecast for the current hour in Cochabamba (Bolivia, UTC-4).
+// Shows the forecast for the current hour in Bolivia (UTC-4).
 // Runs on load and checks every minute, so the page stays right while it is open.
 {
   const LABELS = { "sun": "Clear", "moon": "Clear", "partly-day": "Partly cloudy",
@@ -45,7 +45,7 @@
     const wet = rows.find(r => r.time >= key && r.mm >= DATA.heavy);
     document.getElementById("warn").innerHTML = wet
       ? `<div class="warn"><span class="dot">!</span><div><b>Warning</b><small>Yellow, heavy showers ${dayName(wet.time).split(" ")[0].slice(0, 3)} ${hourLabel(wet.time)}</small></div></div>`
-      : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>Cochabamba</small></div></div>`;
+      : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>${DATA.city}</small></div></div>`;
 
     const stale = document.getElementById("stale");  // optional: the note may be left out of the page
     if (stale) stale.textContent = key === nowKey ? ""

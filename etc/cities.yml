@@ -1,0 +1,24 @@
+cochabamba:
+  name: Cochabamba
+  lat: -17.39
+  lon: -66.16
+  altitude: 2558
+  code: cbba
+  page_dir: out/cochabamba
+  tz: America/La_Paz
+sucre:
+  name: Sucre
+  lat: -19.04798
+  lon: -65.25967
+  altitude: 2790
+  code: sucre
+  page_dir: out/sucre
+  tz: America/La_Paz
+santacruz:
+  name: Santa Cruz
+  lat: -17.78326
+  lon: -63.18213
+  altitude: 419
+  code: scz
+  page_dir: out/santacruz
+  tz: America/La_Paz
