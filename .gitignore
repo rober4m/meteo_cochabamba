@@ -3,7 +3,7 @@ data/
 run.log
 
 # Python
-__pycache__/
+# __pycache__/
 *.pyc
 .venv/
 venv/
