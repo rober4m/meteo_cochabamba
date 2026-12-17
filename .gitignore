@@ -1,5 +1,4 @@
 # generated forecast data (the raw GRIB file is ~50 MB)
-data/
 run.log
 
 # Python

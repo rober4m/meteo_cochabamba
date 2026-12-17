@@ -2,7 +2,7 @@
 
 Usage:
     python processing_ecmwf.py -o download            # IFS run -> hourly CSV in data/
-    python processing_ecmwf.py -o process             # hourly CSV -> site/index.html
+    python processing_ecmwf.py -o process             # hourly CSV -> out/<city>/index.html
     python processing_ecmwf.py -o process -c myconfig
     python processing_ecmwf.py -o run_git
     python processing_ecmwf.py -o publish_forecast    # all three steps

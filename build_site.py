@@ -11,6 +11,7 @@ Input columns: time, temperature_c, rh_pct, cloud_pct, precip_mm (hourly, local 
 """
 import base64
 import json
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from string import Template
@@ -22,8 +23,8 @@ from plotly.subplots import make_subplots
 
 HERE = Path(__file__).parent
 SAMPLE_DATA = HERE / "data" / "cochabamba_hourly.csv"
-OUT = HERE / "site" / "index.html"
-LOGO = HERE / "site" / "logo.png"
+OUT = Path(tempfile.gettempdir()) / "meteo_sample_preview.html"   # sample data only, never published
+LOGO = HERE / "data" / "logo.png"
 TEMPLATE = HERE / "template.html"
 CITIES = HERE / "etc" / "cities.yml"
 
