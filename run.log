@@ -308,3 +308,97 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-17 17:23:44,785 INFO     Processing... 2026-12-17 06:00:00
 2026-12-17 17:23:44,998 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/santacruz/index.html
 2026-12-17 17:23:44,998 INFO     Running git step
+2026-12-18 12:17:15,310 INFO     Running download step
+2026-12-18 12:17:15,310 INFO     Downloading IFS data for 2026-12-18
+2026-12-18 12:17:15,369 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-18 12:17:17,294 ERROR    12z not available, trying the previous run
+Traceback (most recent call last):
+  File "/home/runner/work/meteo_cochabamba/meteo_cochabamba/processing_ecmwf.py", line 104, in download
+    ds = ekd.from_source("ecmwf-open-data", request)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/__init__.py", line 107, in from_source
+    return POSSIBLE_SOURCES[name](*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/helpers.py", line 460, in _from_ecmwf_open_data
+    src = EODRetriever(
+          ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 66, in __init__
+    self.path = retriever.retrieve(self.request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/utils/request.py", line 136, in retrieve
+    path = [self.retriever(r, *extra_args) for r in requests]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 83, in _retrieve_one
+    return self._cache_file(retrieve, request, hash_extra=hash_extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/base.py", line 32, in _cache_file
+    return cache_file(owner, create, args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/core/caching.py", line 1096, in cache_file
+    owner_data = create(path + ".tmp", args)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 70, in retrieve
+    self.client.retrieve(request, target)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 173, in retrieve
+    result = self._get_urls(request, target=target, use_index=True, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 285, in _get_urls
+    data_urls = self.get_parts(data_urls, for_index)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 322, in get_parts
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data.ecmwf.int/forecasts/20261218/12z/ifs/0p25/oper/20261218120000-0h-oper-fc.index
+2026-12-18 12:17:21,851 ERROR    06z not available, trying the previous run
+Traceback (most recent call last):
+  File "/home/runner/work/meteo_cochabamba/meteo_cochabamba/processing_ecmwf.py", line 104, in download
+    ds = ekd.from_source("ecmwf-open-data", request)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/__init__.py", line 107, in from_source
+    return POSSIBLE_SOURCES[name](*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/helpers.py", line 460, in _from_ecmwf_open_data
+    src = EODRetriever(
+          ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 66, in __init__
+    self.path = retriever.retrieve(self.request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/utils/request.py", line 136, in retrieve
+    path = [self.retriever(r, *extra_args) for r in requests]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 83, in _retrieve_one
+    return self._cache_file(retrieve, request, hash_extra=hash_extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/base.py", line 32, in _cache_file
+    return cache_file(owner, create, args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/core/caching.py", line 1096, in cache_file
+    owner_data = create(path + ".tmp", args)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 70, in retrieve
+    self.client.retrieve(request, target)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 173, in retrieve
+    result = self._get_urls(request, target=target, use_index=True, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 285, in _get_urls
+    data_urls = self.get_parts(data_urls, for_index)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ecmwf/opendata/client.py", line 322, in get_parts
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data.ecmwf.int/forecasts/20261218/06z/ifs/0p25/oper/20261218060000-0h-oper-fc.index
+2026-12-18 12:17:49,091 INFO     Downloading <multiple>
+2026-12-18 12:20:35,936 INFO     Processing forecast for: Cochabamba
+2026-12-18 12:20:38,678 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-18_00z_hourly.csv
+2026-12-18 12:20:38,678 INFO     Processing forecast for: Santa Cruz
+2026-12-18 12:20:40,084 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-18_00z_hourly.csv
+2026-12-18 12:20:40,084 INFO     Running process step
+2026-12-18 12:20:40,088 INFO     Processing cbba_ifs_2026-12-18_00z_hourly.csv
+2026-12-18 12:20:40,088 INFO     Processing... 2026-12-18 00:00:00
+2026-12-18 12:20:40,322 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/cochabamba/index.html
+2026-12-18 12:20:40,323 INFO     Processing scz_ifs_2026-12-18_00z_hourly.csv
+2026-12-18 12:20:40,323 INFO     Processing... 2026-12-18 00:00:00
+2026-12-18 12:20:40,536 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/santacruz/index.html
+2026-12-18 12:20:40,536 INFO     Running git step
