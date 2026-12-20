@@ -512,3 +512,28 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-19 12:47:36,056 INFO     Processing... 2026-12-19 06:00:00
 2026-12-19 12:47:36,281 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/santacruz/index.html
 2026-12-19 12:47:36,281 INFO     Running git step
+2026-12-20 22:05:08,261 INFO     Running download step
+2026-12-20 22:05:08,261 INFO     Downloading IFS data for 2026-12-20
+2026-12-20 22:05:08,358 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-20 22:07:38,937 INFO     Downloading <multiple>
+2026-12-20 22:09:51,505 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-20 22:09:51,505 WARNING  Retrying in 120 seconds
+2026-12-20 22:11:51,506 INFO     Retrying now...
+2026-12-20 22:13:25,725 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-20 22:13:25,726 WARNING  Retrying in 120 seconds
+2026-12-20 22:15:25,726 INFO     Retrying now...
+2026-12-20 22:16:08,991 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-20 22:16:08,991 WARNING  Retrying in 120 seconds
+2026-12-20 22:18:08,991 INFO     Retrying now...
+2026-12-20 22:19:41,926 INFO     Processing forecast for: Cochabamba
+2026-12-20 22:19:45,627 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-20_12z_hourly.csv
+2026-12-20 22:19:45,627 INFO     Processing forecast for: Santa Cruz
+2026-12-20 22:19:47,984 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-20_12z_hourly.csv
+2026-12-20 22:19:47,984 INFO     Running process step
+2026-12-20 22:19:47,989 INFO     Processing cbba_ifs_2026-12-20_12z_hourly.csv
+2026-12-20 22:19:47,989 INFO     Processing... 2026-12-20 12:00:00
+2026-12-20 22:19:48,238 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/cochabamba/index.html
+2026-12-20 22:19:48,239 INFO     Processing scz_ifs_2026-12-20_12z_hourly.csv
+2026-12-20 22:19:48,239 INFO     Processing... 2026-12-20 12:00:00
+2026-12-20 22:19:48,479 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/santacruz/index.html
+2026-12-20 22:19:48,479 INFO     Running git step
