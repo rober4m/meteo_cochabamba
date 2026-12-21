@@ -98,7 +98,7 @@ def download(cfg):
     logger.info(f"Downloading IFS data for {date}")
 
     # Try the newest run first, fall back to the previous one
-    for run in [12, 6, 0]:
+    for run in [6, 0]:
         try:
             request["time"] = run
             ds = ekd.from_source("ecmwf-open-data", request)

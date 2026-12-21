@@ -537,3 +537,63 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-20 22:19:48,239 INFO     Processing... 2026-12-20 12:00:00
 2026-12-20 22:19:48,479 INFO     Website updated: /home/runner/work/meteo_cochabamba/meteo_cochabamba/out/santacruz/index.html
 2026-12-20 22:19:48,479 INFO     Running git step
+2026-12-21 10:22:25,404 INFO     Running download step
+2026-12-21 10:22:25,405 INFO     Downloading IFS data for 2026-12-21
+2026-12-21 10:22:25,570 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-21 10:22:26,760 ERROR    12z not available, trying the previous run
+Traceback (most recent call last):
+  File "/Users/rbrmmn/webpages/meteo_cbba/processing_ecmwf.py", line 104, in download
+    ds = ekd.from_source("ecmwf-open-data", request)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/__init__.py", line 142, in from_source
+    src = get_source(name, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/__init__.py", line 123, in __call__
+    source = klass(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/core/__init__.py", line 22, in __call__
+    obj.__init__(*args, **kwargs)
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 39, in __init__
+    self.path = retriever.retrieve(self.request)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/utils/request.py", line 135, in retrieve
+    path = [self.retriever(r, *extra_args) for r in requests]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/utils/request.py", line 135, in <listcomp>
+    path = [self.retriever(r, *extra_args) for r in requests]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 48, in _retrieve_one
+    return self.cache_file(
+           ^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/__init__.py", line 65, in cache_file
+    return cache_file(owner, create, args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/core/caching.py", line 1099, in cache_file
+    owner_data = create(path + ".tmp", args)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/earthkit/data/sources/ecmwf_open_data.py", line 46, in retrieve
+    self.client.retrieve(request, target)
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/ecmwf/opendata/client.py", line 173, in retrieve
+    result = self._get_urls(request, target=target, use_index=True, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/ecmwf/opendata/client.py", line 285, in _get_urls
+    data_urls = self.get_parts(data_urls, for_index)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/ecmwf/opendata/client.py", line 322, in get_parts
+    r.raise_for_status()
+  File "/Users/rbrmmn/miniconda3/envs/ecmwf/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data.ecmwf.int/forecasts/20261221/12z/ifs/0p25/oper/20261221120000-0h-oper-fc.index
+2026-12-21 10:23:15,931 INFO     Downloading <multiple>
+2026-12-21 10:29:52,523 INFO     Processing forecast for: Cochabamba
+2026-12-21 10:29:55,285 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-21_06z_hourly.csv
+2026-12-21 10:29:55,285 INFO     Processing forecast for: Santa Cruz
+2026-12-21 10:29:56,225 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-21_06z_hourly.csv
+2026-12-21 10:29:56,225 INFO     Running process step
+2026-12-21 10:29:56,229 INFO     Processing cbba_ifs_2026-12-21_06z_hourly.csv
+2026-12-21 10:29:56,229 INFO     Processing... 2026-12-21 06:00:00
+2026-12-21 10:29:56,448 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-21 10:29:56,449 INFO     Processing scz_ifs_2026-12-21_06z_hourly.csv
+2026-12-21 10:29:56,449 INFO     Processing... 2026-12-21 06:00:00
+2026-12-21 10:29:56,617 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-21 10:29:56,617 INFO     Running git step
