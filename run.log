@@ -663,3 +663,35 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-24 14:20:39,693 INFO     Processing... 2026-12-24 06:00:00
 2026-12-24 14:20:39,981 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
 2026-12-24 14:20:39,981 INFO     Running git step
+2026-12-24 14:20:40,147 INFO     
+2026-12-24 14:20:40,222 INFO     [main 5ff150b] update forecast for 2026-12-24
+ 5 files changed, 212 insertions(+), 6 deletions(-)
+ create mode 100644 data/cbba_ifs_2026-12-24_06z_hourly.csv
+ create mode 100644 data/scz_ifs_2026-12-24_06z_hourly.csv
+2026-12-24 14:20:42,348 INFO     
+2026-12-25 08:43:19,440 INFO     Running download step
+2026-12-25 08:43:19,440 INFO     Downloading IFS data for 2026-12-25
+2026-12-25 08:43:19,590 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-25 08:44:42,884 INFO     Downloading <multiple>
+2026-12-25 09:07:22,111 INFO     Running download step
+2026-12-25 09:07:22,111 INFO     Downloading IFS data for 2026-12-25
+2026-12-25 09:07:22,224 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-25 09:07:33,744 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-25 09:07:33,745 WARNING  Retrying in 120 seconds
+2026-12-25 09:09:33,758 INFO     Retrying now...
+2026-12-25 09:11:47,490 INFO     Downloading <multiple>
+2026-12-25 09:12:02,457 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-25 09:12:02,458 WARNING  Retrying in 120 seconds
+2026-12-25 09:14:02,460 INFO     Retrying now...
+2026-12-25 09:24:29,880 INFO     Processing forecast for: Cochabamba
+2026-12-25 09:24:32,653 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-25_06z_hourly.csv
+2026-12-25 09:24:32,653 INFO     Processing forecast for: Santa Cruz
+2026-12-25 09:24:33,573 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-25_06z_hourly.csv
+2026-12-25 09:24:33,573 INFO     Running process step
+2026-12-25 09:24:33,577 INFO     Processing cbba_ifs_2026-12-25_06z_hourly.csv
+2026-12-25 09:24:33,577 INFO     Processing... 2026-12-25 06:00:00
+2026-12-25 09:24:33,794 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-25 09:24:33,794 INFO     Processing scz_ifs_2026-12-25_06z_hourly.csv
+2026-12-25 09:24:33,795 INFO     Processing... 2026-12-25 06:00:00
+2026-12-25 09:24:33,960 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-25 09:24:33,960 INFO     Running git step
