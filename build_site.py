@@ -91,7 +91,7 @@ def hour_label(ts):
 def make_chart(df, now):
     fig = make_subplots(rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.075,
                         row_heights=[0.31, 0.23, 0.23, 0.23],
-                        subplot_titles=["Temperature (°C)", "Relative humidity (%)",
+                        subplot_titles=["Temperature (°C)", "Wind speed (m/s)",
                                         "Cloud cover (%)", "Precipitation (mm)"])
     t = df["time"]
     long_range = len(df) > 49                   # more than two days: thin out ticks and symbols
@@ -123,8 +123,10 @@ def make_chart(df, now):
                        bgcolor=YELLOW, font=dict(color=NAVY, size=12), borderpad=3)
 
     lo, hi = df.temperature_c.min(), df.temperature_c.max()
+    lo_ws, hi_ws = df.wind_speed.min(), df.wind_speed.max()
     fig.update_yaxes(range=[lo - 2, hi + 4], row=1, col=1)
-    fig.update_yaxes(range=[0, 100], tickvals=[25, 50, 75, 100], row=2, col=1)
+    fig.update_yaxes(range=[0, hi_ws + 2], row=2, col=1)  # Wind speed 
+    # fig.update_yaxes(range=[0, 100], tickvals=[25, 50, 75, 100], row=2, col=1)  # Relative humidity
     fig.update_yaxes(range=[0, 103], tickvals=[25, 50, 75, 100], row=3, col=1)
     top = max(2, df.precip_mm.max() * 1.3)
     step = 1 if top <= 5 else (2 if top <= 10 else 5)

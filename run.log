@@ -761,3 +761,27 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-26 08:35:00,681 INFO     Processing... 2026-12-26 00:00:00
 2026-12-26 08:35:00,850 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
 2026-12-26 08:35:00,850 INFO     Running git step
+2026-12-26 08:35:00,963 INFO     
+2026-12-26 08:35:01,023 INFO     [main 43f0f98] update forecast for 2026-12-26
+ 6 files changed, 251 insertions(+), 7 deletions(-)
+ create mode 100644 data/cbba_ifs_2026-12-26_00z_hourly.csv
+ create mode 100644 data/scz_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:35:03,186 INFO     
+2026-12-26 08:43:18,944 INFO     Running process step
+2026-12-26 08:43:18,949 INFO     Processing cbba_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:43:18,949 INFO     Processing... 2026-12-26 00:00:00
+2026-12-26 08:44:49,168 INFO     Running process step
+2026-12-26 08:44:49,173 INFO     Processing cbba_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:44:49,174 INFO     Processing... 2026-12-26 00:00:00
+2026-12-26 08:44:49,406 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-26 08:44:49,406 INFO     Processing scz_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:44:49,406 INFO     Processing... 2026-12-26 00:00:00
+2026-12-26 08:44:49,539 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-26 08:47:22,023 INFO     Running process step
+2026-12-26 08:47:22,027 INFO     Processing cbba_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:47:22,028 INFO     Processing... 2026-12-26 00:00:00
+2026-12-26 08:47:22,258 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-26 08:47:22,259 INFO     Processing scz_ifs_2026-12-26_00z_hourly.csv
+2026-12-26 08:47:22,259 INFO     Processing... 2026-12-26 00:00:00
+2026-12-26 08:47:22,391 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-26 08:48:29,846 INFO     Running git step
