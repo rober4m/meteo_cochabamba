@@ -818,3 +818,10 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
  create mode 100644 data/cbba_ifs_2026-12-26_06z_hourly.csv
  create mode 100644 data/scz_ifs_2026-12-26_06z_hourly.csv
 2026-12-26 17:28:16,528 INFO     
+2026-12-26 18:12:49,279 INFO     Running process step
+2026-12-26 18:12:49,290 INFO     Processing cbba_ifs_2026-12-26_06z_hourly.csv
+2026-12-26 18:12:49,291 INFO     Processing... 2026-12-26 06:00:00
+2026-12-26 18:12:49,525 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-26 18:12:49,525 INFO     Processing scz_ifs_2026-12-26_06z_hourly.csv
+2026-12-26 18:12:49,525 INFO     Processing... 2026-12-26 06:00:00
+2026-12-26 18:12:49,657 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
