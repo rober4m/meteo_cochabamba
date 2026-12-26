@@ -101,7 +101,7 @@ def make_chart(df, now):
     fig.add_scatter(x=t, y=df.temperature_c, mode="lines", line=dict(color=NAVY, width=3, shape="spline"),
                     name="Temperature", hovertemplate=hover + " °C<extra></extra>", row=1, col=1)
     fig.add_scatter(x=t, y=df.wind_speed, mode="lines", line=dict(color=LEAF_700, width=3, shape="spline"),
-                    name="Wind Speed", hovertemplate=hover + " %<extra></extra>", row=2, col=1)
+                    name="Wind Speed", hovertemplate=hover + " m/s<extra></extra>", row=2, col=1)
     fig.add_scatter(x=t, y=df.cloud_pct, mode="lines", fill="tozeroy", fillcolor=SKY,
                     line=dict(color=NAVY_700, width=1.5, shape="spline"),
                     name="Cloud cover", hovertemplate=hover + " %<extra></extra>", row=3, col=1)
@@ -181,20 +181,25 @@ def build(df, source, out_site, city):
     now = min(max(pd.Timestamp(bolivia_now), df.time.iloc[0]), df.time.iloc[-1])
     chart_df = chart_window(df, pd.Timestamp(bolivia_now))
     rows = [dict(time=t.strftime("%Y-%m-%dT%H:%M"), temp=round(float(tc)), rh=int(rh), cloud=int(cl),
-                 mm=float(mm), kind=k)
-            for t, tc, rh, cl, mm, k in zip(df.time, df.temperature_c, df.rh_pct, df.cloud_pct, df.precip_mm, df.kind)]
+                 mm=float(mm), ws=round(float(ws), 1), kind=k)
+            for t, tc, rh, cl, mm, ws, k in zip(df.time, df.temperature_c, df.rh_pct, df.cloud_pct, df.precip_mm,
+                                                df.wind_speed, df.kind)]
     icons = {k: icon_svg(k) for k in ["sun", "moon", "cloud", "partly-day", "partly-night", "rain"]}
     # Rain warning levels, lowest first (etc/cities.yml precip_warnings: h1 = mm in 1 h, h24 = mm in 24 h)
     levels = (OmegaConf.to_container(city.precip_warnings) if city.get("precip_warnings")
               else [dict(level="Yellow", h1=HEAVY_RAIN_MM, h24=None)])
     for lv in levels:
         lv["color"] = WARN_COLORS[lv["level"]]
+    # Wind warning levels, lowest first (etc/cities.yml wind_warnings: ws = m/s); none if not set
+    wind_levels = OmegaConf.to_container(city.wind_warnings) if city.get("wind_warnings") else []
+    for lv in wind_levels:
+        lv["color"] = WARN_COLORS[lv["level"]]
     page = Template((TEMPLATE).read_text()).substitute(
         logo=base64.b64encode(LOGO.read_bytes()).decode(),
         city=city.name,
         altitude=f"{city.altitude:,}",
         data=json.dumps(dict(city=city.name, rows=rows, icons=icons, slots=SLOT_HOURS, warnings=levels,
-                               chart_hours=len(chart_df))),
+                               wind_warnings=wind_levels, chart_hours=len(chart_df))),
         chart=make_chart(chart_df, now),
         script=(HERE / "page.js").read_text(),
         period=f"{df.time.iloc[0]:%-d %b} to {df.time.iloc[-1]:%-d %b %Y}",

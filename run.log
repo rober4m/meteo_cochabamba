@@ -812,3 +812,9 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-26 17:28:13,496 INFO     Processing... 2026-12-26 06:00:00
 2026-12-26 17:28:13,630 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
 2026-12-26 17:28:13,630 INFO     Running git step
+2026-12-26 17:28:13,736 INFO     
+2026-12-26 17:28:13,803 INFO     [main 6afed46] update forecast for 2026-12-26
+ 5 files changed, 206 insertions(+), 6 deletions(-)
+ create mode 100644 data/cbba_ifs_2026-12-26_06z_hourly.csv
+ create mode 100644 data/scz_ifs_2026-12-26_06z_hourly.csv
+2026-12-26 17:28:16,528 INFO     

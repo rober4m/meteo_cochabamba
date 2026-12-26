@@ -54,8 +54,21 @@
           warn = { n, lv, r, text: by1 ? `${r.mm} mm in 1 h` : `${sum24[i].toFixed(1)} mm in 24 h` };
       });
     });
-    document.getElementById("warn").innerHTML = warn
-      ? `<div class="warn"><span class="dot" style="background:${warn.lv.color}">!</span><div><b>${warn.lv.level} warning</b><small>Heavy rain ${dayName(warn.r.time).split(" ")[0].slice(0, 3)} ${hourLabel(warn.r.time)}, ${warn.text}</small></div></div>`
+    // Wind warning: the highest level reached from now on; shows the first hour that level is reached
+    let wind = null;
+    rows.forEach(r => {
+      if (r.time < key) return;
+      DATA.wind_warnings.forEach((lv, n) => {
+        if (r.ws >= lv.ws && (!wind || n > wind.n)) wind = { n, lv, r };
+      });
+    });
+    const when = r => `${dayName(r.time).split(" ")[0].slice(0, 3)} ${hourLabel(r.time)}`;
+    const box = (lv, title) => `<div class="warn"><span class="dot" style="background:${lv.color}">!</span><div><b>${lv.level} warning</b><small>${title}</small></div></div>`;
+    const boxes = [];
+    if (warn) boxes.push(box(warn.lv, `Heavy rain ${when(warn.r)}, ${warn.text}`));
+    if (wind) boxes.push(box(wind.lv, `Strong wind ${when(wind.r)}, ${wind.r.ws} m/s`));
+    document.getElementById("warn").innerHTML = boxes.length
+      ? boxes.join("")
       : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>${DATA.city}</small></div></div>`;
 
     const stale = document.getElementById("stale");  // optional: the note may be left out of the page

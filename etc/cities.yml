@@ -12,6 +12,11 @@ cochabamba:
     - {level: Yellow, h1: 2.2, h24: 12.2}    # p95
     - {level: Orange, h1: 3.2, h24: 18.4}    # p98
     - {level: Red,    h1: 4.8, h24: 29.0}    # p99.5
+  # Wind warnings from percentiles of observed wind speed (ws = m/s): p95 Yellow, p98 Orange, p99.5 Red
+  wind_warnings:
+    - {level: Yellow, ws: 3.5}   # p95
+    - {level: Orange, ws: 3.8}   # p98
+    - {level: Red,    ws: 4.2}   # p99.5
 sucre:
   name: Sucre
   lat: -19.04798
@@ -32,3 +37,7 @@ santacruz:
     - {level: Yellow, h1: 4.1,  h24: 15.2}   # p95
     - {level: Orange, h1: 6.6,  h24: 25.9}   # p98
     - {level: Red,    h1: 10.4, h24: 53.0}   # p99.5
+  wind_warnings:
+    - {level: Yellow, ws: 8.8}   # p95
+    - {level: Orange, ws: 9.5}   # p98
+    - {level: Red,    ws: 10.3}   # p99.5
