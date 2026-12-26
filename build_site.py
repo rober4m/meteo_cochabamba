@@ -29,7 +29,7 @@ TEMPLATE = HERE / "template.html"
 CITIES = HERE / "etc" / "cities.yml"
 
 SLOT_HOURS = [7, 12, 16, 20]      # the four columns in the main box
-HEAVY_RAIN_MM = 5                 # hourly rain that triggers the yellow warning
+HEAVY_RAIN_MM = 5                 # hourly rain for a yellow warning, for cities without precip_warnings
 CHART_DAYS = 3                    # the charts show today, tomorrow and the day after tomorrow
 
 # CityStroom colours (from the logo) + SMHI warning yellow
@@ -37,6 +37,7 @@ NAVY, NAVY_700, NAVY_900 = "#062740", "#0E3A5C", "#031829"
 LEAF, LEAF_700, LEAF_100 = "#7AAD42", "#4E7D27", "#E6F0D9"
 SKY, SKY_100 = "#BED5EA", "#EAF2F9"
 YELLOW = "#FFD500"
+WARN_COLORS = {"Yellow": YELLOW, "Orange": "#FF8C00", "Red": "#E3000F"}
 FONT = "Rethink Sans, Arial, sans-serif"
 
 
@@ -183,11 +184,16 @@ def build(df, source, out_site, city):
                  mm=float(mm), kind=k)
             for t, tc, rh, cl, mm, k in zip(df.time, df.temperature_c, df.rh_pct, df.cloud_pct, df.precip_mm, df.kind)]
     icons = {k: icon_svg(k) for k in ["sun", "moon", "cloud", "partly-day", "partly-night", "rain"]}
+    # Rain warning levels, lowest first (etc/cities.yml precip_warnings: h1 = mm in 1 h, h24 = mm in 24 h)
+    levels = (OmegaConf.to_container(city.precip_warnings) if city.get("precip_warnings")
+              else [dict(level="Yellow", h1=HEAVY_RAIN_MM, h24=None)])
+    for lv in levels:
+        lv["color"] = WARN_COLORS[lv["level"]]
     page = Template((TEMPLATE).read_text()).substitute(
         logo=base64.b64encode(LOGO.read_bytes()).decode(),
         city=city.name,
         altitude=f"{city.altitude:,}",
-        data=json.dumps(dict(city=city.name, rows=rows, icons=icons, slots=SLOT_HOURS, heavy=HEAVY_RAIN_MM,
+        data=json.dumps(dict(city=city.name, rows=rows, icons=icons, slots=SLOT_HOURS, warnings=levels,
                                chart_hours=len(chart_df))),
         chart=make_chart(chart_df, now),
         script=(HERE / "page.js").read_text(),

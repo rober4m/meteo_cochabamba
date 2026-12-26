@@ -7,6 +7,8 @@
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
                   "August", "September", "October", "November", "December"];
   const rows = DATA.rows;
+  // Rain in the 24 hours ending at each hour (fewer hours at the start of the forecast)
+  const sum24 = rows.map((_, i) => rows.slice(Math.max(0, i - 23), i + 1).reduce((s, r) => s + r.mm, 0));
   const pad = n => String(n).padStart(2, "0");
   const icon = (kind, size) => DATA.icons[kind].replace('width="48" height="48"', `width="${size}" height="${size}"`);
   const hourLabel = time => { const h = +time.slice(11, 13); return `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`; };
@@ -41,10 +43,19 @@
         <p class="t">${r.temp}°</p><p class="rh">${r.rh}% RH</p><p class="mm"><b>${r.mm}</b> mm</p></div>`;
     }).join("");
 
-    // Warning: first upcoming hour with heavy rain
-    const wet = rows.find(r => r.time >= key && r.mm >= DATA.heavy);
-    document.getElementById("warn").innerHTML = wet
-      ? `<div class="warn"><span class="dot">!</span><div><b>Warning</b><small>Yellow, heavy showers ${dayName(wet.time).split(" ")[0].slice(0, 3)} ${hourLabel(wet.time)}</small></div></div>`
+    // Rain warning: the highest level reached from now on, by rain in 1 hour or in the
+    // 24 hours ending at that hour; shows the first hour that level is reached
+    let warn = null;
+    rows.forEach((r, i) => {
+      if (r.time < key) return;
+      DATA.warnings.forEach((lv, n) => {
+        const by1 = r.mm >= lv.h1, by24 = lv.h24 != null && sum24[i] >= lv.h24;
+        if ((by1 || by24) && (!warn || n > warn.n))
+          warn = { n, lv, r, text: by1 ? `${r.mm} mm in 1 h` : `${sum24[i].toFixed(1)} mm in 24 h` };
+      });
+    });
+    document.getElementById("warn").innerHTML = warn
+      ? `<div class="warn"><span class="dot" style="background:${warn.lv.color}">!</span><div><b>${warn.lv.level} warning</b><small>Heavy rain ${dayName(warn.r.time).split(" ")[0].slice(0, 3)} ${hourLabel(warn.r.time)}, ${warn.text}</small></div></div>`
       : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>${DATA.city}</small></div></div>`;
 
     const stale = document.getElementById("stale");  // optional: the note may be left out of the page

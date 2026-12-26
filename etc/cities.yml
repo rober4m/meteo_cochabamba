@@ -6,6 +6,12 @@ cochabamba:
   code: cbba
   page_dir: out/cochabamba
   tz: America/La_Paz
+  # Rain warnings from percentiles of observed rain: p95 Yellow, p98 Orange, p99.5 Red
+  # h1 = mm in 1 hour, h24 = mm in 24 hours
+  precip_warnings:
+    - {level: Yellow, h1: 2.2, h24: 12.2}    # p95
+    - {level: Orange, h1: 3.2, h24: 18.4}    # p98
+    - {level: Red,    h1: 4.8, h24: 29.0}    # p99.5
 sucre:
   name: Sucre
   lat: -19.04798
@@ -22,3 +28,7 @@ santacruz:
   code: scz
   page_dir: out/santacruz
   tz: America/La_Paz
+  precip_warnings:
+    - {level: Yellow, h1: 4.1,  h24: 15.2}   # p95
+    - {level: Orange, h1: 6.6,  h24: 25.9}   # p98
+    - {level: Red,    h1: 10.4, h24: 53.0}   # p99.5
