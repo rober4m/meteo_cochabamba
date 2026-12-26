@@ -99,8 +99,8 @@ def make_chart(df, now):
     hover = "%{x|%a %-d %b, %-I %p}<br><b>%{y}</b>"
     fig.add_scatter(x=t, y=df.temperature_c, mode="lines", line=dict(color=NAVY, width=3, shape="spline"),
                     name="Temperature", hovertemplate=hover + " °C<extra></extra>", row=1, col=1)
-    fig.add_scatter(x=t, y=df.rh_pct, mode="lines", line=dict(color=LEAF_700, width=3, shape="spline"),
-                    name="RH", hovertemplate=hover + " %<extra></extra>", row=2, col=1)
+    fig.add_scatter(x=t, y=df.wind_speed, mode="lines", line=dict(color=LEAF_700, width=3, shape="spline"),
+                    name="Wind Speed", hovertemplate=hover + " %<extra></extra>", row=2, col=1)
     fig.add_scatter(x=t, y=df.cloud_pct, mode="lines", fill="tozeroy", fillcolor=SKY,
                     line=dict(color=NAVY_700, width=1.5, shape="spline"),
                     name="Cloud cover", hovertemplate=hover + " %<extra></extra>", row=3, col=1)

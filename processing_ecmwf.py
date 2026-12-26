@@ -91,7 +91,7 @@ def download(cfg):
         "stream": "oper",
         "type": "fc",
         "levtype": "sfc",
-        "param": ["2t", "tp", "2d", "tcc"],     # 2 m temperature, total precip, 2 m dew point, total cloud cover
+        "param": ["2t", "tp", "2d", "tcc", "10u", "10v"],     # 2 m temperature, total precip, 2 m dew point, total cloud cover
         "date": date,
         "step": list(range(0, 91, 3)),          # 06z/18z open-data runs only go to 90 h
     }
@@ -134,6 +134,7 @@ def to_native(df: pd.DataFrame, run_start: pd.Timestamp) -> pd.DataFrame:
     """The raw IFS steps (3-hourly) in local time, with the page's units and column names."""
     t = df["2t"] - 273.15                   # K -> °C
     td = df["2d"] - 273.15
+    ws = np.sqrt(df["10u"]**2 + df["10v"]**2)
     return pd.DataFrame({
         # run start (UTC) + forecast step, shifted to Bolivia time
         "time": run_start + pd.to_timedelta(df["step"]) + UTC_OFFSET,
@@ -142,6 +143,7 @@ def to_native(df: pd.DataFrame, run_start: pd.Timestamp) -> pd.DataFrame:
         "cloud_pct": df["tcc"] * 100,       # 0-1 -> %
         # accumulated m -> mm of rain in the step ending at this time
         "precip_mm": (df["tp"] * 1000).diff().clip(lower=0).fillna(0),
+        "wind_speed": ws,
     }).reset_index(drop=True)
 
 
@@ -158,7 +160,7 @@ def to_hourly(native: pd.DataFrame, method: str = "pchip") -> pd.DataFrame:
         raise ValueError(f"interpolation must be one of {list(INTERPOLATIONS)}, not {method!r}")
     df = native.set_index("time")
     hours = pd.date_range(df.index[0], df.index[-1], freq="h")
-    hourly = df[["temperature_c", "rh_pct", "cloud_pct"]].reindex(hours)
+    hourly = df[["temperature_c", "rh_pct", "cloud_pct", "wind_speed"]].reindex(hours)
     # pandas needs a numeric index for the scipy methods: use hours since the start
     hourly.index = (hourly.index - hours[0]) / pd.Timedelta(hours=1)
     hourly = hourly.interpolate(method=INTERPOLATIONS[method]).set_axis(hours)
@@ -168,7 +170,7 @@ def to_hourly(native: pd.DataFrame, method: str = "pchip") -> pd.DataFrame:
     step_hours = df.index.to_series().diff().dt.total_seconds().div(3600).bfill()
     hourly["precip_mm"] = (df["precip_mm"] / step_hours).reindex(hours).bfill()
 
-    hourly = hourly.round({"temperature_c": 1, "precip_mm": 2})
+    hourly = hourly.round({"temperature_c": 1, "precip_mm": 2, "wind_speed":2})
     hourly[["rh_pct", "cloud_pct"]] = hourly[["rh_pct", "cloud_pct"]].round().astype(int)
     return hourly.rename_axis("time").reset_index()
 
