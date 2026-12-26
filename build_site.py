@@ -139,7 +139,7 @@ def make_chart(df, now):
         fig.add_annotation(x=max(d, t.iloc[0] - pd.Timedelta(minutes=30)), y=-0.045, name="day", xref="x", yref="paper", xanchor="left", showarrow=False,
                            text=f"<b>{pd.Timestamp(d):%A %-d %b}</b>", font=dict(size=13, color=NAVY))
     for a in fig.layout.annotations:
-        if a.text in ("Temperature (°C)", "Relative humidity (%)", "Cloud cover (%)", "Precipitation (mm)"):
+        if a.text in ("Temperature (°C)", "Wind speed (m/s)", "Cloud cover (%)", "Precipitation (mm)"):
             a.update(x=0, xanchor="left", font=dict(size=16, color=NAVY), yshift=8)
     fig.layout.annotations[0].update(yshift=44)  # room for the weather symbols
     fig.update_layout(height=980, margin=dict(l=40, r=16, t=86, b=64), showlegend=False,
