@@ -180,7 +180,7 @@ def build(df, source, out_site, city):
     bolivia_now = datetime.now(timezone(timedelta(hours=-4))).replace(tzinfo=None, minute=0, second=0, microsecond=0)
     now = min(max(pd.Timestamp(bolivia_now), df.time.iloc[0]), df.time.iloc[-1])
     chart_df = chart_window(df, pd.Timestamp(bolivia_now))
-    rows = [dict(time=t.strftime("%Y-%m-%dT%H:%M"), temp=round(float(tc)), rh=int(rh), cloud=int(cl),
+    rows = [dict(time=t.strftime("%Y-%m-%dT%H:%M"), temp=round(float(tc)), tc=round(float(tc), 1), rh=int(rh), cloud=int(cl),
                  mm=float(mm), ws=round(float(ws), 1), kind=k)
             for t, tc, rh, cl, mm, ws, k in zip(df.time, df.temperature_c, df.rh_pct, df.cloud_pct, df.precip_mm,
                                                 df.wind_speed, df.kind)]
@@ -194,12 +194,16 @@ def build(df, source, out_site, city):
     wind_levels = OmegaConf.to_container(city.wind_warnings) if city.get("wind_warnings") else []
     for lv in wind_levels:
         lv["color"] = WARN_COLORS[lv["level"]]
+    # Temperature warning levels, lowest first (etc/cities.yml temp_warnings: max/min = °C); none if not set
+    temp_levels = OmegaConf.to_container(city.temp_warnings) if city.get("temp_warnings") else []
+    for lv in temp_levels:
+        lv["color"] = WARN_COLORS[lv["level"]]
     page = Template((TEMPLATE).read_text()).substitute(
         logo=base64.b64encode(LOGO.read_bytes()).decode(),
         city=city.name,
         altitude=f"{city.altitude:,}",
         data=json.dumps(dict(city=city.name, rows=rows, icons=icons, slots=SLOT_HOURS, warnings=levels,
-                               wind_warnings=wind_levels, chart_hours=len(chart_df))),
+                               wind_warnings=wind_levels, temp_warnings=temp_levels, chart_hours=len(chart_df))),
         chart=make_chart(chart_df, now),
         script=(HERE / "page.js").read_text(),
         period=f"{df.time.iloc[0]:%-d %b} to {df.time.iloc[-1]:%-d %b %Y}",

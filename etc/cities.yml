@@ -17,6 +17,11 @@ cochabamba:
     - {level: Yellow, ws: 3.5}   # p95
     - {level: Orange, ws: 3.8}   # p98
     - {level: Red,    ws: 4.2}   # p99.5
+  # Temperature warnings from percentiles of observed temperature (°C): heat at or above max, cold at or below min
+  temp_warnings:
+    - {level: Yellow, max: 24.9, min: 2.4}   # p95 / p5
+    - {level: Orange, max: 25.8, min: 1.3}   # p98 / p2
+    - {level: Red,    max: 28.0, min: -1.2}   # p99.9 / p0.1
 sucre:
   name: Sucre
   lat: -19.04798
@@ -41,3 +46,7 @@ santacruz:
     - {level: Yellow, ws: 8.8}   # p95
     - {level: Orange, ws: 9.5}   # p98
     - {level: Red,    ws: 10.3}   # p99.5
+  temp_warnings:
+    - {level: Yellow, max: 34.0, min: 12.5}   # p95 / p5
+    - {level: Orange, max: 35.2, min: 10.5}   # p98 / p2
+    - {level: Red,    max: 37.9, min: 6.3}   # p99.9 / p0.1

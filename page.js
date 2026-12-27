@@ -62,11 +62,23 @@
         if (r.ws >= lv.ws && (!wind || n > wind.n)) wind = { n, lv, r };
       });
     });
+    // Heat and cold warnings: the highest level reached from now on; each shows the first hour that
+    // level is reached. Uses tc (one decimal), not the whole degrees shown on the page
+    let heat = null, cold = null;
+    rows.forEach(r => {
+      if (r.time < key) return;
+      DATA.temp_warnings.forEach((lv, n) => {
+        if (r.tc >= lv.max && (!heat || n > heat.n)) heat = { n, lv, r };
+        if (r.tc <= lv.min && (!cold || n > cold.n)) cold = { n, lv, r };
+      });
+    });
     const when = r => `${dayName(r.time).split(" ")[0].slice(0, 3)} ${hourLabel(r.time)}`;
     const box = (lv, title) => `<div class="warn"><span class="dot" style="background:${lv.color}">!</span><div><b>${lv.level} warning</b><small>${title}</small></div></div>`;
     const boxes = [];
     if (warn) boxes.push(box(warn.lv, `Heavy rain ${when(warn.r)}, ${warn.text}`));
     if (wind) boxes.push(box(wind.lv, `Strong wind ${when(wind.r)}, ${wind.r.ws} m/s`));
+    if (heat) boxes.push(box(heat.lv, `High temperature ${when(heat.r)}, ${heat.r.tc} °C`));
+    if (cold) boxes.push(box(cold.lv, `Low temperature ${when(cold.r)}, ${cold.r.tc} °C`));
     document.getElementById("warn").innerHTML = boxes.length
       ? boxes.join("")
       : `<div class="warn ok"><span class="dot">✓</span><div><b>No warnings</b><small>${DATA.city}</small></div></div>`;
