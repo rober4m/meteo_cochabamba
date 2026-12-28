@@ -854,3 +854,31 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-27 17:01:59,189 INFO     Processing scz_ifs_2026-12-27_06z_hourly.csv
 2026-12-27 17:01:59,189 INFO     Processing... 2026-12-27 06:00:00
 2026-12-27 17:01:59,324 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-28 09:03:31,800 INFO     Running download step
+2026-12-28 09:03:31,800 INFO     Downloading IFS data for 2026-12-28
+2026-12-28 09:03:31,974 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-28 09:04:55,404 INFO     Downloading <multiple>
+2026-12-28 09:06:31,960 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-28 09:06:31,962 WARNING  Retrying in 120 seconds
+2026-12-28 09:08:31,977 INFO     Retrying now...
+2026-12-28 09:08:55,402 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-28 09:08:55,404 WARNING  Retrying in 120 seconds
+2026-12-28 09:10:55,402 INFO     Retrying now...
+2026-12-28 09:11:06,681 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 2 of 500
+2026-12-28 09:11:06,683 WARNING  Retrying in 120 seconds
+2026-12-28 09:13:06,683 INFO     Retrying now...
+2026-12-28 09:14:00,128 WARNING  Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+2026-12-28 09:14:00,131 WARNING  Retrying in 120 seconds
+2026-12-28 09:16:00,131 INFO     Retrying now...
+2026-12-28 09:31:06,419 INFO     Processing forecast for: Cochabamba
+2026-12-28 09:31:09,831 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-28_06z_hourly.csv
+2026-12-28 09:31:09,832 INFO     Processing forecast for: Santa Cruz
+2026-12-28 09:31:11,376 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-28_06z_hourly.csv
+2026-12-28 09:31:11,376 INFO     Running process step
+2026-12-28 09:31:11,389 INFO     Processing cbba_ifs_2026-12-28_06z_hourly.csv
+2026-12-28 09:31:11,390 INFO     Processing... 2026-12-28 06:00:00
+2026-12-28 09:31:11,638 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-28 09:31:11,638 INFO     Processing scz_ifs_2026-12-28_06z_hourly.csv
+2026-12-28 09:31:11,638 INFO     Processing... 2026-12-28 06:00:00
+2026-12-28 09:31:11,775 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-28 09:31:11,775 INFO     Running git step

@@ -129,7 +129,7 @@ def make_chart(df, now):
     fig.update_yaxes(range=[0, hi_ws + 2], row=2, col=1)  # Wind speed 
     # fig.update_yaxes(range=[0, 100], tickvals=[25, 50, 75, 100], row=2, col=1)  # Relative humidity
     fig.update_yaxes(range=[0, 103], tickvals=[25, 50, 75, 100], row=3, col=1)
-    top = max(2, df.precip_mm.max() * 1.3)
+    top = max(3, df.precip_mm.max() * 1.3)
     step = 1 if top <= 5 else (2 if top <= 10 else 5)
     fig.update_yaxes(range=[0, top], tickvals=list(range(step, int(top) + 1, step)), row=4, col=1)
     fig.update_yaxes(gridcolor="#E3E8EE", zeroline=False, tickfont=dict(size=12))
