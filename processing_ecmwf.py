@@ -27,6 +27,7 @@ import build_site
 ### Logging info
 from omegaconf import OmegaConf
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-8s %(message)s",
+                    datefmt="%Y-%m-%d %H:%M",
                     handlers=[logging.StreamHandler(), logging.FileHandler(Path(__file__).parent / "run.log")])
 logger = logging.getLogger(__name__)
 

@@ -882,3 +882,25 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-28 09:31:11,638 INFO     Processing... 2026-12-28 06:00:00
 2026-12-28 09:31:11,775 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
 2026-12-28 09:31:11,775 INFO     Running git step
+2026-12-28 09:31:11,860 INFO     
+2026-12-28 09:31:11,925 INFO     [main 59c3463] update forecast for 2026-12-28
+ 6 files changed, 219 insertions(+), 7 deletions(-)
+ create mode 100644 data/cbba_ifs_2026-12-28_06z_hourly.csv
+ create mode 100644 data/scz_ifs_2026-12-28_06z_hourly.csv
+2026-12-28 09:31:14,518 INFO     
+2026-12-29 10:18 INFO     Running download step
+2026-12-29 10:18 INFO     Downloading IFS data for 2026-12-29
+2026-12-29 10:18 WARNING  To ensure the stability of our systems and to preserve resources for our operational activities (network, compute, etc.), access to the open-data portal is limited to 500 simultaneous connections. This limit helps us guarantee reliable service for our operational users, especially during periods of high demand. For added reliability, the open-data is replicated across AWS, Azure, and Google Cloud. If you experience difficulties accessing the portal directly, you can also retrieve the data from these cloud platforms.
+2026-12-29 10:19 INFO     Downloading <multiple>
+2026-12-29 10:35 INFO     Processing forecast for: Cochabamba
+2026-12-29 10:35 INFO     Saved hourly data (pchip) to cbba_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 10:35 INFO     Processing forecast for: Santa Cruz
+2026-12-29 10:35 INFO     Saved hourly data (pchip) to scz_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 10:35 INFO     Running process step
+2026-12-29 10:35 INFO     Processing cbba_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 10:35 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 10:35 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-29 10:35 INFO     Processing scz_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 10:35 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 10:35 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-29 10:35 INFO     Running git step
