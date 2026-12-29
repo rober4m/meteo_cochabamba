@@ -917,3 +917,17 @@ requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://data
 2026-12-29 15:54 INFO     Processing scz_ifs_2026-12-29_06z_hourly.csv
 2026-12-29 15:54 INFO     Processing... 2026-12-29 06:00:00
 2026-12-29 15:54 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-29 16:03 INFO     Running process step
+2026-12-29 16:03 INFO     Processing cbba_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 16:03 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 16:03 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-29 16:03 INFO     Processing scz_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 16:03 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 16:03 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
+2026-12-29 16:04 INFO     Running process step
+2026-12-29 16:04 INFO     Processing cbba_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 16:04 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 16:04 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/cochabamba/index.html
+2026-12-29 16:04 INFO     Processing scz_ifs_2026-12-29_06z_hourly.csv
+2026-12-29 16:04 INFO     Processing... 2026-12-29 06:00:00
+2026-12-29 16:04 INFO     Website updated: /Users/rbrmmn/webpages/meteo_cbba/out/santacruz/index.html
